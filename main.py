@@ -3,19 +3,23 @@ from pygame import event as events
 from pygame import font
 from drawing import drawRects
 from wrapText import draw_text
+import json
 
 init()
+# Screen for the game
+screen = display.set_mode((800, 600))
+#Format for game
 diologue = Rect(10, 400, 780, 190)
 choices = Rect(600, 10, 190, 380)
 animation = Rect(10, 10, 580, 380)
-textFont = font.SysFont("arial", 25)
-text = "hello guys how is it going for everyone on the entire planet right now. I am doing very good right now and have a good day. anyway im going to my favorite restauraunte and I am very cool by the way."
-screen = display.set_mode((800, 600))
-textSurface = textFont.render(text, True, (255, 0, 0))
-textRect = textSurface.get_rect(center=diologue.center)
-
-screen = display.set_mode((800, 600))
+# Clock for FPS of the game
 Clock = time.Clock()
+#This represents what frame that the game is on
+frameNumber = 0
+#Open database file, retrieve the data, and get text from diologue at the frame
+with open("data.json", "r") as data:
+    database = json.load(data)
+text = database[f"{frameNumber}"]["diologue"]
 
 running = True
 while running:
