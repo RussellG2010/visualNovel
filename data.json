@@ -2,21 +2,21 @@
     "0": {
         "diologue": "Your mind spins at the very thought of your name, who you are, what you are, and where you are.",
         "buttons": [["1", "Open eyes"], ["2", "Try to remember"]],
-        "animation": [["frame1/Bridge.jpg", "lakeside.jpg"], 2]
+        "animation": [[], 2]
     },
     "1": {
-        "diologue": "You look around. Everything appears to be dark. You stare into the blackness of the room further to make out any object",
+        "diologue": "You look around. You see a lamp overhead. Your eyes ache, just seeing the light.",
         "buttons": [["2", "Try to remember"]],
-        "animation": [["frame1/Bridge.jpg", "lakeside.jpg"], 10]
+        "animation": [["frame1/bright.png", "frame1/dim.png"], 2]
     },
     "2": {
         "diologue": "Your head bled out. You closed your eyes tightly proportionetly to the pain. You winced, and collapsed. The feeling seemed fimiliar. Your mind shifted to reality. That was the last thing that you could remember.",
         "buttons": [["3", "cry"]],
-        "animation": [[], 2]
+        "animation": [["frame2/blankScreen.png", "frame2/blood1.png", "frame2/blood2.png"], 1]
     },
     "3": {
         "diologue": "You start to cry. Everything you remember is useless. You feel trapped, as if the walls of the room pushed in on you.",
         "buttons": [],
-        "animation": [[], 2]
+        "animation": [["frame3/tear1.png", "frame3/tear2.png", "frame3/tear3.png", "frame3/tear4.png", "frame3/tear5.png", "frame3/tear6.png", "frame3/tear7.png"], 6]
     }
 }
