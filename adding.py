@@ -14,7 +14,7 @@ while True:
         while True:
             Continue = input("Add reference?")
             if Continue == "y":
-                data[f"{len(data) - 1}"]["choices"].append(input("reference#:"))
+                data[f"{len(data) - 1}"]["buttons"].append([input("reference#:"), input("label:")])
             else:
                 break
         print(data)

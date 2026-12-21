@@ -1,34 +1,59 @@
 from pygame import display, Rect, time, init, QUIT, quit
 from pygame import event as events
-from pygame import font
-from drawing import drawRects
+from drawing import drawRects, getRects
 from wrapText import draw_text
 import json
 
 init()
 # Screen for the game
 screen = display.set_mode((800, 600))
+
 #Format for game
 diologue = Rect(10, 400, 780, 190)
 choices = Rect(600, 10, 190, 380)
 animation = Rect(10, 10, 580, 380)
+
 # Clock for FPS of the game
 Clock = time.Clock()
+
 #This represents what frame that the game is on
 frameNumber = 0
+
 #Open database file, retrieve the data, and get text from diologue at the frame
 with open("data.json", "r") as data:
     database = json.load(data)
+
 text = database[f"{frameNumber}"]["diologue"]
+buttons = database[f"{frameNumber}"]["buttons"]
+squares = getRects(len(buttons))
 
 running = True
 while running:
+    # gets all of the player events
     for event in events.get():
         if event.type == QUIT:
             running = False
+
+    # Resets screen
     screen.fill((30, 30, 30))
+
+    # Draws Main boxes for all functions
     drawRects(screen, [diologue, choices, animation])
+
+    # Draws diologue text
     draw_text(screen, text, diologue)
+
+    # Draw option rects
+    drawRects(screen, squares, (50, 50, 50))
+
+    #draws text corresponding to the second part of the list and aligning buttons and squares together to the same one.
+    for (_, desision), square in zip(buttons, squares):
+        draw_text(screen, desision, square)
+
+    # Actually set the frame to everything changed
     display.flip()
+
+    # Sets the frame rate
     Clock.tick(15)
+
 quit()
