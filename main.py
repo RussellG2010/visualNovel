@@ -18,8 +18,6 @@ Clock = time.Clock()
 
 #This represents what frame that the game is on
 frameNumber = 0
-animationFrame = 0
-animationMaxFrame = 0
 #Open database file, retrieve the data, and get text from diologue at the frame
 with open("data.json", "r") as data:
     database = json.load(data)
@@ -27,7 +25,10 @@ with open("data.json", "r") as data:
 text = database[str(frameNumber)]["diologue"]
 buttons = database[str(frameNumber)]["buttons"]
 squares = getRects(len(buttons))
+frameRate = database[str(frameNumber)]["animation"][1]
 
+animationFrame = 0
+animationMaxFrame = len(database[str(frameNumber)]["animation"][0]) - 1
 running = True
 while running:
     # gets all of the player events
@@ -42,7 +43,8 @@ while running:
                     buttons = database[str(frameNumber)]["buttons"]
                     squares = getRects(len(buttons))
                     animationFrame = 0
-                    animationMaxFrame = len(database[str(frameNumber)]["animation"])
+                    animationMaxFrame = len(database[str(frameNumber)]["animation"][0]) - 1
+                    frameRate = database[str(frameNumber)]["animation"][1]
                     break
     # Resets screen
     screen.fill((30, 30, 30))
@@ -51,9 +53,9 @@ while running:
     drawRects(screen, [diologue, choices, animation])
 
     #Draw animation frames on the animation square
-    if database[str(frameNumber)]["animation"]:
-        animationImage = transform.scale(image.load(f"Animations/{database[str(frameNumber)]["animation"][animationFrame]}").convert_alpha(), (animation.width, animation.height))
-        screen.blit(animationImage, animation.topleft)
+    if database[str(frameNumber)]["animation"][0]:
+        animationImage = transform.scale(image.load(f"Animations/{database[str(frameNumber)]["animation"][0][animationFrame]}").convert_alpha(), (animation.width - 20, animation.height - 20))
+        screen.blit(animationImage, (animation.topleft[0] + 10, animation.topleft[1] + 10))
     # Progress animation frames.
     if animationFrame < animationMaxFrame:
         animationFrame += 1
@@ -74,6 +76,6 @@ while running:
     display.flip()
 
     # Sets the frame rate
-    Clock.tick(15)
+    Clock.tick(frameRate)
 
 quit()
