@@ -1,4 +1,4 @@
-from pygame import display, Rect, time, init, QUIT, quit, MOUSEBUTTONDOWN
+from pygame import display, Rect, time, init, QUIT, quit, MOUSEBUTTONDOWN, image, transform
 from pygame import event as events
 from drawing import drawRects, getRects
 from wrapText import draw_text
@@ -18,7 +18,8 @@ Clock = time.Clock()
 
 #This represents what frame that the game is on
 frameNumber = 0
-
+animationFrame = 0
+animationMaxFrame = 0
 #Open database file, retrieve the data, and get text from diologue at the frame
 with open("data.json", "r") as data:
     database = json.load(data)
@@ -40,12 +41,24 @@ while running:
                     text = database[str(frameNumber)]["diologue"]
                     buttons = database[str(frameNumber)]["buttons"]
                     squares = getRects(len(buttons))
+                    animationFrame = 0
+                    animationMaxFrame = len(database[str(frameNumber)]["animation"])
                     break
     # Resets screen
     screen.fill((30, 30, 30))
 
     # Draws Main boxes for all functions
     drawRects(screen, [diologue, choices, animation])
+
+    #Draw animation frames on the animation square
+    if database[str(frameNumber)]["animation"]:
+        animationImage = transform.scale(image.load(f"Animations/{database[str(frameNumber)]["animation"][animationFrame]}").convert_alpha(), (animation.width, animation.height))
+        screen.blit(animationImage, animation.topleft)
+    # Progress animation frames.
+    if animationFrame < animationMaxFrame:
+        animationFrame += 1
+    else:
+        animationFrame = 0
 
     # Draws diologue text
     draw_text(screen, text, diologue)

@@ -1,18 +1,22 @@
 {
     "0": {
         "diologue": "Your mind spins at the very thought of your name, who you are, what you are, and where you are.",
-        "buttons": [["1", "Open eyes"], ["2", "Try to remember"]]
+        "buttons": [["1", "Open eyes"], ["2", "Try to remember"]],
+        "animation": ["lakeside.jpg"]
     },
     "1": {
         "diologue": "You look around. Everything appears to be dark. You stare into the blackness of the room further to make out any object",
-        "buttons": [["2", "Try to remember"]]
+        "buttons": [["2", "Try to remember"]],
+        "animation": []
     },
     "2": {
-        "diologue": "Your head bled out. You closed your eyes proportionetly to the pain. You winced, and collapsed",
-        "buttons": [["3", "cry"]]
+        "diologue": "Your head bled out. You closed your eyes proportionetly to the pain. You winced, and collapsed. The feeling seemed fimiliar. Your mind shifted to reality. That was the last thing that you could remember.",
+        "buttons": [["3", "cry"]],
+        "animation": []
     },
     "3": {
         "diologue": "You start to cry. Everything you remember is useless. You feel trapped, as if the walls of the room pushed in on you.",
-        "buttons": []
+        "buttons": [],
+        "animation": []
     }
 }
