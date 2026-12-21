@@ -1,4 +1,4 @@
-from pygame import display, Rect, time, init, QUIT, quit
+from pygame import display, Rect, time, init, QUIT, quit, MOUSEBUTTONDOWN
 from pygame import event as events
 from drawing import drawRects, getRects
 from wrapText import draw_text
@@ -23,8 +23,8 @@ frameNumber = 0
 with open("data.json", "r") as data:
     database = json.load(data)
 
-text = database[f"{frameNumber}"]["diologue"]
-buttons = database[f"{frameNumber}"]["buttons"]
+text = database[str(frameNumber)]["diologue"]
+buttons = database[str(frameNumber)]["buttons"]
 squares = getRects(len(buttons))
 
 running = True
@@ -33,7 +33,14 @@ while running:
     for event in events.get():
         if event.type == QUIT:
             running = False
-
+        if event.type == MOUSEBUTTONDOWN and event.button == 1:
+            for (reference, _), square in zip(buttons, squares):
+                if square.collidepoint(event.pos):
+                    frameNumber = int(reference)
+                    text = database[str(frameNumber)]["diologue"]
+                    buttons = database[str(frameNumber)]["buttons"]
+                    squares = getRects(len(buttons))
+                    break
     # Resets screen
     screen.fill((30, 30, 30))
 
